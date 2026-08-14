@@ -8,14 +8,14 @@ hero:
   actions:
     - theme: brand
       text: Конфигурация
-      link: ru/pages/config/setup
+      link: ru/pages/versions/Modern/2.8/config/setup
     #- theme: alt
     #  text: API
     #  link: /pages/api
 
 features:
-  - title: Объявления, ЛС, таблички, /me и больше
-    details: Плагин позволяет использовать MiniMessage ГДЕ угодно и ГДЕ вы хотите
+  - title: Объявления, чат и таблички
+    details: Плагин позволяет использовать MiniMessage в чатах. Лол, это был чат, а не поддержка MM вообще везде.
   - title: Муты
     details: Вы можете замутить человека что нарушает правила вашего сервера и он не сможет писать вообще нигде на сервере
 ---

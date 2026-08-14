@@ -14,12 +14,14 @@ options:
   language: English # Available: English, Russian, Ukrainian
   enable-logging: true # Enables logging to console.
   default: local # Chat that will be used by default
+  save-internal-chats: true # Saves internal chats (or in other words chats, that included inside plugin).
+  broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
+  chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
 
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
-    jsonForChats: false
-    databasesForMute: false
-
+    jsonForChats: true
+    databasesForMute: true
 # ...other sections...
 ```
 ## `options` section.{#config.yml/options}
@@ -28,16 +30,22 @@ options:
   language: English # Available: English, Russian, Ukrainian
   enable-logging: true # Enables logging to console.
   default: local # Chat that will be used by default
+  save-internal-chats: true # Saves internal chats (or in other words chats, that included inside plugin).
+  broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
+  chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
 
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
-    jsonForChats: false
-    databasesForMute: false
+    jsonForChats: true
+    databasesForMute: true
 ```
 Here, we can found options for language, logging and default chat. Also, here you can see experiments. We return to this sub-section later.  
 * `language` - Allows to change language for plugin.
 * `enable-logging` - Enables logging of EVERY chat to console.
 * `default` - chat, that will be used by default.
+* `save-internal-chats` - If enabled (true), internal (global, local, business, etc.) chats will saved.
+* `broadcast-cooldown` - Time in seconds, that will blocks broadcast for 1 people for that time.
+* `chat-default-cooldown` - Cooldown for chats by default.
 ## `chats` section.{#config.yml/chats}
 Here you can change or add chats and settings. As example, we use global, and admin chats.
 ```yml
@@ -79,17 +87,25 @@ chats:
 ### admin{#config.yml/chats/admin}
 * `perm` - permission, that will allows to use chat. If not set - everyone can use this chat. Else, they need to have special permission. Recomended to restart server after change this parametr
 ## `blacklist` section{#config.yml/blacklist}
-In this section you can made global blacklist. Like dissallow colors or specify tags. Also, you can disable using MM for dm's, signs or for whisper.
+In this section you can made global blacklist. Like dissallow colors or specify tags. Also, you can disable using MM for signs and MM using in chat by player ever.
 ```yml
 # ... other sections
 blacklist:
   chat:
-    colors: false # Disables able for players for use colors. By default, colors enabled (or on false).
-    gradients: false # Disables able for players for use gradients. By default, gradients enabled (or on false).
+    minimessage: false # Disables able for players for use any minimessage tags. By default, colors enabled (or in other words on false).
+    gradients: false # Disables able for players for use gradients. By default, gradients enabled (or in other words on false).
     tags: # Disables custom (and not only) tags.
       - newline
       - obf
-  signs: false # Disables able for players for use MiniMessage on signs. By default, enabled (or on false).
-  dm: false # Disables able for players for use MiniMessage in direct messages. By default, enabled (or on false).
-  whisper: false # Disables able for players for use whisper. By default, enabled (or on false).
+      - hover
+      - lang
+      - tr
+      - translate
+      - font
+      - selector
+      - score
+      - nbt
+      - sprite
+      - click
+  signs: false # Disables able for players for use MiniMessage on signs. By default, enabled (or in other words on false).
 ```

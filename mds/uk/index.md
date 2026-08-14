@@ -7,13 +7,13 @@ hero:
   actions:
     - theme: brand
       text: Конфігурація
-      link: uk/pages/config/setup
+      link: uk/pages/versions/Modern/2.8/config/setup
     #- theme: alt
     #  text: API
     #  link: /pages/api
 features:
-  - title: Оголошення, ОП, таблички, /me та більше
-    details: Плагін дозволяє використовувати MiniMessage ДЕ завгодно і ДЕ ви хочете
+  - title: Оголошення, чат і таблички
+    details: Плагін дозволяє використовувати MiniMessage у чатах. Лол, це був чат, а не підтримка MM взагалі скрізь.
   - title: Мути
     details: Ви можете замутити людину, яка порушує правила вашого сервера і вона не зможе писати взагалі ніде на сервері
 ---

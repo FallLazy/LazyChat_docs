@@ -4,6 +4,8 @@
 2. Found it inside download folder
 3. Copy it to `plugins` folder of your server
 4. Restart your server or enable plugin via PlugmanX
+5. (optional) - If you see this: ![Image - 0 chats](/image_0_chats.png)
+just try step 4 again.
 ## Base setup {#Base-setup}
 Found inside `plugins` folder `LazyChat-M`. Then, open `config.yml`  
 Find `languge` inside `options` and change language to you prefer. Done!
@@ -20,6 +22,7 @@ options:
   language: English # Available: English, Russian, Ukrainian
   enable-logging: true # Enables logging to console.
   default: local # Chat that will be used by default
+  save-internal-chats: true # Saves internal chats like global.yml
 
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
