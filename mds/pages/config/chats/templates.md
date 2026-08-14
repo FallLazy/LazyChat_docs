@@ -35,3 +35,4 @@ And after, we see it!
 ![IMAGE - RELOAD COMMAND AND NEW GLOBAL MESSAGE](/templates/image_after_reload.png)
 
 
+# WIP
