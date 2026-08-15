@@ -3,7 +3,6 @@ on:
   push:
     branches: [master]
 
-# Вот этот блок прав исправит ошибку:
 permissions:
   contents: read
   pages: write
@@ -21,8 +20,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run docs:build
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.vitepress/dist' # Убедитесь, что папка закоммичена
+          path: '.vitepress/dist'
       - id: deployment
         uses: actions/deploy-pages@v4
