@@ -1,7 +1,7 @@
 # Templates {#Templates}
 ## What is 'template' in this plugin context? {#What-is}
 Template - this is a special configuration file, that can be used for configure every chat without changes in global config.  
-You can use `.yml` or `.json`. [*Second option is experimental, so, if you use it - you may see bugs.*](experimental-JsonForChat.md)  
+You can use `.yml` or `.json`. *Second option is experimental, so, if you use it - you may see bugs.*
 ## Modifing exists templates {#Modify}
 For modify, we can use any file, in this example we're use one of defaults - `global.yml`  
 ```yml
@@ -122,7 +122,7 @@ Now. Let’s put everything in its place.
 
 Now, reload plugin.
 ![IMAGE - 6 chats](/templates/image_loaded_6_chats.png)
-*in my case here 6 chats, not 4, because I already use .json experiment*  
+*in my case here 6 chats, not 4, because I already use .json experiment and using internal chats*  
 
 And now, we can try to type inside our chat.
 ![IMAGE - my chat 1](/templates/image_my_chat_1.png)
@@ -139,6 +139,100 @@ blacklist:
 Now, prompt is `"<gray>[<red>My chat</red>]</gray> <prefix><gold><nickname></gold><suffix> <blue>-></blue> <m><reset>"`. That means, about `[]` in start are gray, `My chat` inside them are red, player-nickname will be gold and `->` will be blue. Let's try it. Reload plugin and after type a message 
 ![IMAGE - my chat 2](/templates/image_my_chat_2.png)
 
+You can change blacklist how you want. Here example.
+```yml
+blacklist:
+  global: false #if set to false, plugin will read blacklist from this place. Else, it will read from config.yml
+  config:
+    minimessage: false # Disables able for players for use minimessage. By default, set to false or Minimessage can be used.
+    gradients: false # Disables able for players for use gradients. By default, disabled.
+    tags: # Disables custom (and not only) tags.
+      - newline
+      - obf
+```
+
 ### JSON chat template
 
-# STILL WIP
+As a first step, we NEED to enable support for JSON for chats inside `config.yml`
+```yml
+options:
+  #...
+  experiments:
+    jsonForChats: true # <--- HERE. If here in your config false, change it to true.
+    databasesForMute: false
+
+# ... Other sections ...
+```
+
+Now, we can make new .json template.  
+At first, we need to know structure of .json chat template.
+```json
+{
+  "config": {
+    "prompt": "[My chat] <prefix><nickname><suffix> -> <m><reset>",
+    "cooldown": 1
+  },
+  "blacklist": {
+    "global": true
+  }
+}
+```
+This is minimal template for chat. Let's analyze the template structure.  
+- "config" — Root of basic chat. Included prompt and cooldown.
+  - "prompt" — Text, that will be used for this chat when player send message.
+  - "cooldown" — Time, for what player cannot to send message in this chat. If not defined - using default from `config.yml`
+- "blacklist" — Root of blacklist for tags (and not only) in chat
+  - "global" — Logical value, that says to plugin "Hey. I using global blacklist and not using my own". If set to true - chat will use blacklist from `config.yml`. If set to false - chat will use their own blacklist
+
+Now, we need to register it inside config.yml
+```yml
+#... other sections ...
+chats:
+  my-chat:
+    template: "example-chat.json"
+    prefix: ["#", "_", "--"]
+    radius: -1
+```
+Now. Let’s put everything in its place.  
+- `chats` — Root for every registered chat. If you remove it - plugin will broked.
+ - `my-chat` — Name for your chat inside plugin. Players will not able to see it when they type in this chat.
+  - `template` — Path to your template of chat.
+  - `prefix` — Prefix for message, that players will need to type in this chat. Supports aliases
+  - `radius` — Radius in blocks, players in this radius will see message. If `radius` is set to -1 — everyone on server will see it.  
+
+Now, reload plugin.
+![IMAGE - 6 chats](/templates/image_loaded_6_chats.png)
+*in my case here 6 chats, not 4, because I using internal chats*  
+
+And now, we can try to type inside our chat.
+![IMAGE - my chat 1](/templates/image_my_chat_1.png)
+But what if we need more style? Let's change `example-chat.json`
+
+```json
+{
+  "config": {
+    "prompt": "<gray>[<red>My chat</red>]</gray> <prefix><gold><nickname></gold><suffix> <blue>-></blue> <m><reset>",
+    "cooldown": 1
+  },
+  "blacklist": {
+    "global": true
+  }
+}
+```
+
+Now, prompt is `"<gray>[<red>My chat</red>]</gray> <prefix><gold><nickname></gold><suffix> <blue>-></blue> <m><reset>"`. That means, about `[]` in start are gray, `My chat` inside them are red, player-nickname will be gold and `->` will be blue. Let's try it. Reload plugin and after type a message 
+![IMAGE - my chat 2](/templates/image_my_chat_2.png)
+
+You can change blacklist how you want. Here example.
+```json
+  "blacklist": {
+    "global": false,
+    "config": {
+      "minimessage": true,
+      "gradients": false,
+      "tags": [
+        "newline", "obf", "b", "i"
+      ]
+    }
+  }
+```

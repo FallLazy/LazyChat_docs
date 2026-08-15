@@ -40,8 +40,8 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Released under the MIT License. Made by LazyCato0o. Created with <a href="https://vitepress.dev/">VitePress</a>',
-      copyright: 'Copyright © 2025-2026 LazyCato0o'
+      message: 'Released under the MIT License. Made by LazyCato0o. Created with <a href="https://vitepress.dev/">VitePress</a>.',
+      copyright: 'Copyright 2025-2026 LazyCato0o. Not affiliated with Mojang AB or Microsoft Corporation.'
     },
     docFooter: {
       prev: 'Previous',
@@ -70,19 +70,28 @@ export default defineConfig({
         ],
         footer: {
           message: 'Выпущено по лицензии MIT. Создано LazyCato0o. Создано с помощью <a href="https://vitepress.dev/">VitePress</a>',
-          copyright: 'Copyright © 2025-2026 LazyCato0o'
+          copyright: '© LazyCato0o, 2025–2026. Не связано с Mojang AB или Microsoft Corporation.'
         },
         docFooter: {
           prev: 'Предыдущая',
           next: 'Следующая'
         },
-        sidebar: [{
-          text: 'Подготовка',
-          items: [
-              {text: 'Установка', link:'/ru/pages/config/setup'},
-              {text: 'Конфигурация', link:'/ru/pages/config/config'}
-          ]
-        }],
+        sidebar: [
+          {
+            text: 'Подготовка',
+            items: [
+                {text: 'Установка', link:'/ru/pages/config/setup'},
+                {text: 'Конфигурация', link:'/ru/pages/config/config'}
+            ]
+          },
+          {
+            text: 'Чаты',
+            items: [
+                {text: 'Шаблоны', link:'/ru/pages/config/chats/templates'}
+            ]
+          }
+        ]
+        ,
         socialLinks: [
           { icon: 'github', link: 'https://github.com/LazyCat0/LazyChat' },
           { icon: 'telegram', link: 'https://t.me/LazyPlugins_ru'}
@@ -108,7 +117,7 @@ export default defineConfig({
         }],
         footer: {
           message: 'Випущено за ліцензією MIT. Створено LazyCato0o. Переклала klliko. Створено за допомогою <a href="https://vitepress.dev/">VitePress</a>',
-          copyright: 'Copyright © 2025-2026 LazyCato0o'
+          copyright: '© LazyCato0o, 2025–2026.. Не пов’язано з Mojang AB або Microsoft Corporation.'
         },
         docFooter: {
           prev: 'Попередня',

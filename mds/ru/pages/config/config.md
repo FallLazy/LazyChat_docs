@@ -79,17 +79,25 @@ chats:
 ### admin{#config.yml/chats/admin}
 * `perm` — право (permission), которое позволит использовать чат. Если не установлено — использовать этот чат могут все. В противном случае им необходимо иметь специальное право. Рекомендуется перезапустить сервер после изменения этого параметра.
 ## `blacklist` section{#config.yml/blacklist}
-В этом разделе вы можете создать глобальный черный список. Например, запретить цвета или указать теги. Также вы можете отключить использование MM для личных сообщений (dm), табличек или для шепота (whisper).
+В этом разделе вы можете создать глобальный черный список. Например, запретить теги. Также вы можете отключить использование MM вообще.
 ```yml
 # ... other sections
 blacklist:
   chat:
-    colors: false # Disables able for players for use colors. By default, colors enabled (or on false).
-    gradients: false # Disables able for players for use gradients. By default, gradients enabled (or on false).
+    minimessage: false # Disables able for players for use any minimessage tags. By default, colors enabled (or in other words on false).
+    gradients: false # Disables able for players for use gradients. By default, gradients enabled (or in other words on false).
     tags: # Disables custom (and not only) tags.
       - newline
       - obf
-  signs: false # Disables able for players for use MiniMessage on signs. By default, enabled (or on false).
-  dm: false # Disables able for players for use MiniMessage in direct messages. By default, enabled (or on false).
-  whisper: false # Disables able for players for use whisper. By default, enabled (or on false).
+      - hover
+      - lang
+      - tr
+      - translate
+      - font
+      - selector
+      - score
+      - nbt
+      - sprite
+      - click
+  signs: false # Disables able for players for use MiniMessage on signs. By default, enabled (or in other words on false).
 ```

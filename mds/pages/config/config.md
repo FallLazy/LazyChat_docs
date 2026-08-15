@@ -87,7 +87,7 @@ chats:
 ### admin{#config.yml/chats/admin}
 * `perm` - permission, that will allows to use chat. If not set - everyone can use this chat. Else, they need to have special permission. Recomended to restart server after change this parametr
 ## `blacklist` section{#config.yml/blacklist}
-In this section you can made global blacklist. Like dissallow colors or specify tags. Also, you can disable using MM for signs and MM using in chat by player ever.
+In this section you can made global blacklist. Like dissallow specify tags. Also, you can disable using MM for signs and MM using in chat by player ever.
 ```yml
 # ... other sections
 blacklist:
