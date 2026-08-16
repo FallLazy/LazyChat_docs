@@ -1,6 +1,6 @@
 # Installation {#Installation}
 ## Downloading plugin {#Download}
-1. Download plugin from one of two places. [Modrithth](https://modrinth.com/plugin/lazychat) or [SpigotMc](https://www.spigotmc.org/resources/lazychat.130059/).
+1. Download plugin from one of two places. [Modrithth](https://modrinth.com/plugin/lazychat) or [SpigotMc](https://www.spigotmc.org/resources/lazychat.130059/). Download latest, it's important.
 2. Found it inside download folder
 3. Copy it to `plugins` folder of your server
 4. Restart your server or enable plugin via PlugmanX

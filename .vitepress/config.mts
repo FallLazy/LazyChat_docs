@@ -1,11 +1,16 @@
 import { defineConfig } from 'vitepress'
+import { ru } from './locales/ru.mts'
+import { uk } from './locales/uk.mts'
+import { search } from './search.mts'
+import { head } from './head.mts'
 
-// https://vitepress.dev/reference/site-config
-export default defineConfig({
+export default defineConfig({  
   srcDir: "mds",
-  
+  lang: 'en-US',
+  lastUpdated: true,
+  head,
   title: "LazyChat - Documentation",
-  description: "LazyChat docs",
+  description: "LazyChat documentation for configuration, setup, and usage.",
   base: "/LazyChat_docs/",
   themeConfig: {
     logo: {
@@ -13,13 +18,12 @@ export default defineConfig({
       dark: "/Logo.svg",
       alt: "LazyChat Logo"
     },
-    // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Configuration', link: '/pages/config/setup'},
-      //{ text: 'Translators', link: '/pages/translators page/translators'},
       // { text: 'API', link: '/pages/api/setup'}
     ],
+    search: search,
 
     sidebar: {
       '/pages/config/': [
@@ -34,6 +38,13 @@ export default defineConfig({
           text: 'Chats',
           items: [
             { text: 'Templates', link: '/pages/config/chats/templates'}
+          ]
+        },
+        {
+          text: 'Languages',
+          items: [
+            { text: 'Reading of default language', link: '/pages/config/languages/languages_read'},
+            { text: 'Adding a new language', link: '/pages/config/languages/making_new_language'},
           ]
         }
       ],
@@ -50,7 +61,7 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/LazyCat0/LazyChat' },
-      { icon: 'telegram', link: 'https://t.me/LazyPlugins_en'}
+      { icon: 'github', link: 'https://github.com/LazyCat0/LazyChat_docs'}
     ]
   },
   locales: {
@@ -60,70 +71,13 @@ export default defineConfig({
     },
     ru: {
       label: 'Русский',
-      lang: 'ru',
-      link: '/ru/',
-      themeConfig: {
-        nav: [
-          {text: 'Главная', link: '/ru/'},
-          {text: 'Конфигурация', link: '/ru/pages/config/setup'},
-          //{ text: 'Переводчики (СТРАНИЦА НА АНГЛИЙСКОМ)', link: '/pages/translators page/translators'},
-        ],
-        footer: {
-          message: 'Выпущено по лицензии MIT. Создано LazyCato0o. Создано с помощью <a href="https://vitepress.dev/">VitePress</a>',
-          copyright: '© LazyCato0o, 2025–2026. Не связано с Mojang AB или Microsoft Corporation.'
-        },
-        docFooter: {
-          prev: 'Предыдущая',
-          next: 'Следующая'
-        },
-        sidebar: [
-          {
-            text: 'Подготовка',
-            items: [
-                {text: 'Установка', link:'/ru/pages/config/setup'},
-                {text: 'Конфигурация', link:'/ru/pages/config/config'}
-            ]
-          },
-          {
-            text: 'Чаты',
-            items: [
-                {text: 'Шаблоны', link:'/ru/pages/config/chats/templates'}
-            ]
-          }
-        ]
-        ,
-        socialLinks: [
-          { icon: 'github', link: 'https://github.com/LazyCat0/LazyChat' },
-          { icon: 'telegram', link: 'https://t.me/LazyPlugins_ru'}
-        ]
-      }
+       link: '/ru/',
+        ...ru
     },
     uk: {
       label: 'Українська',
-      lang: 'uk',
       link: '/uk/',
-      themeConfig: {
-        nav: [
-          {text: 'Головна', link: '/uk/'},
-          {text: 'Конфигурація', link: '/uk/pages/config/setup'},
-          //{text: 'Перекладачі (СТОРІНКА АНГЛІЙСЬКОЮ)', link: '/pages/translators page/translators'}
-        ],
-        sidebar: [{
-          text: 'Підготовка',
-          items: [
-              {text: 'Встановлення', link:'/uk/pages/config/setup'},
-              {text: 'Конфігурація', link:'/uk/pages/config/config'}
-          ]
-        }],
-        footer: {
-          message: 'Випущено за ліцензією MIT. Створено LazyCato0o. Переклала klliko. Створено за допомогою <a href="https://vitepress.dev/">VitePress</a>',
-          copyright: '© LazyCato0o, 2025–2026.. Не пов’язано з Mojang AB або Microsoft Corporation.'
-        },
-        docFooter: {
-          prev: 'Попередня',
-          next: 'Наступна'
-        }
-      }
+      ...uk
     }
   }
 })

@@ -1,4 +1,5 @@
 # Configuration {#Config}
+
 ## `config.yml`{#config.yml}
 Inside this file, you can find... Configuration for plugin? XD  
 ```yml
