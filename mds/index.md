@@ -22,7 +22,7 @@ features:
     details: Easily mute players who break your server rules to stop them from typing anywhere on the server.
 ---
 
-**Documentation was made ONLY for MODERN plugin.**
+***Documentation was made ONLY for MODERN plugin.**
 ## 
 
 ![visitors](https://laobi.icu/badge?page_id=FallLazy.LazyChat_docs&left_text=Visitors&right_color=%23c54ef8&logo=github&radius=0&height=25)

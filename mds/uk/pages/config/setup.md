@@ -1,3 +1,6 @@
+# *!!Ukranian version of documentation is outdated!!*
+#  
+
 # Встановлення {#Installation}
 ## скачування плагіна {#Download}
 1. Скачайте плагін з одного з двух місць: [Modrinth](https://modrinth.com/plugin/lazychat) або [SpigotMc](https://www.spigotmc.org/resources/lazychat.130059/).

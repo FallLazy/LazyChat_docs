@@ -1,6 +1,6 @@
 # Reading of default language {#Reading}
 Before we can make our own language file, we need to know. What is it ever?  
-Let's open `en_us.yml` in `lang` folder inside `LazyChat-M`, and open `English.yml`  
+Let's open `English.yml` in `lang` folder inside `LazyChat-M`.
 ```yml
 broadcast:
   command:
@@ -34,20 +34,6 @@ lazychat:
       success: "<green>LazyChat has successfully reloaded!</green>"
       error: "<red>LazyChat meet error(s) while reloading - <e_message>"
 
-title:
-  command:
-    usage: "<gold>Usage - /title <nickname or selector> <clear|reset|title|subtitle|actionbar|times> ..."
-    player-n-foo: "<red>Player was not found or offline!"
-    clear: "<green>Title '<text>' for <player> was cleared"
-    reset: "<green>Title '<text>' for <player> was reset"
-    title: "<green>Title '<text>' for <player> showed"
-    subtitle: "<green>Subtitle '<text>' for <player> was set"
-    actionbar: "<green>Actionbar '<text>' for <player> showed"
-
-say:
-  command:
-    usage: "<gold>Usage - /say <message>"
-
 other:
   ofp: "<red>Only for players <i>(or admins)</i>!"
   CUNT_cause_DNHP: "<red>You cannot use some tags because you do not have enough rights!"
@@ -80,5 +66,4 @@ lazychat:
 I think, you figured it out.  
 Same for every command, and it have own structure.
 
-<Badge type="danger" text="Please, pay attetion"/>
-If you change from `cannot_use` to, as example, `cant_use`, plugin will be broken, and it send to you `lazychat.messages.cannot_use`. It's cause it cannot find path to text that needed for command.
+<Badge type="danger" text="Please, pay attetion"/> If you change from `cannot_use` to, as example, `cant_use`, plugin will be broken, and it send to you `lazychat.messages.cannot_use`. It's because it can't find path to text that needed for command.

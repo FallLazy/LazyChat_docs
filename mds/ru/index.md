@@ -22,7 +22,7 @@ features:
   - title: Муты
     details: Вы можете замутить человека что нарушает правила вашего сервера и он не сможет писать вообще нигде на сервере
 ---
-**Документация была сделана ТОЛЬКО для MODERN плагина.**
+***Документация была сделана ТОЛЬКО для MODERN плагина.**
 ## 
 
 ![visitors](https://laobi.icu/badge?page_id=FallLazy.LazyChat_docs&left_text=%D0%9F%D0%BE%D1%81%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B9&right_color=%23c54ef8&logo=github&radius=0&height=25)

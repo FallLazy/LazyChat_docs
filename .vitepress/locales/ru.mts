@@ -28,6 +28,13 @@ export const ru = defineConfig({
             items: [
                 {text: 'Шаблоны', link:'/ru/pages/config/chats/templates'}
             ]
+          },
+          {
+            text: 'Языки',
+            items: [
+                {text: 'Чтение языков по умолчанию', link:'/ru/pages/config/languages/languages_read'},
+                {text: 'Добавление нового языка', link:'/ru/pages/config/languages/making_new_language'}
+            ]
           }
         ]
       }
