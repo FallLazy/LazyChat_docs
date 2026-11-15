@@ -42,6 +42,9 @@ other:
   not-enough-rights-cmd: "<red>У вас недостаточно прав для использования этой команды!"
   cooldown: "<red>Пожалуйста, подождите <white><seconds></white> сек. перед повторным использованием!"
   no-reason: "Без причины"
+  you-mentioned: "<yellow>Вы упомянуты в сообщении!"
+  banned-word: "<red>Слово в вашем сообщении заблокировано!</red>"
+  ban-word-replacement: "<white>>_<</white>"
 ```
 
 Тут мы видим структуру и то, как создаются строки. Так что, мы можем анализировать это. Как пример, мы используем секцию `lazychat`.
@@ -49,7 +52,7 @@ other:
 lazychat:
   messages:
     cannot_use: "<red>Вы <i>не можете</i> использовать эту команду!"
-    usage: "<gold>Использование - /lc <reload> или <info>."
+    usage: "<gold>Использование - /lc <reload>, <info> или <clear>."
     info:
       - "<color:#70c4ff>Lazy-плагин \"LazyChat\"</color><newline>"
       - "<color:#70c4ff>Автор плагина - LazyCato0o</color> (<click:open_url:'https://ru.namemc.com/profile/LazyCato0o.1'>NameMC</click>)<newline>"
@@ -58,6 +61,7 @@ lazychat:
       reloading: "<gold>Перезагрузка..."
       success: "<green>LazyChat успешно перезагружен!</green>"
       error: "<red>Ошибка при перезагрузке LazyChat - <e_message>"
+    cleared: "<green>Все сообщения в чате очищены!"
 ```
 - LazyChat — корень текстов для команды `lazychat` .
     - messages — тут мы можем увидеть... сообщения? XD

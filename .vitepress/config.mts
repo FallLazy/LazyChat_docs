@@ -1,17 +1,20 @@
-import { defineConfig } from 'vitepress'
 import { ru } from './locales/ru.mts'
 import { uk } from './locales/uk.mts'
 import { search } from './search.mts'
 import { head } from './head.mts'
+import { defineConfig } from 'vitepress'
 
-export default defineConfig({  
-  srcDir: "mds",
+export default defineConfig({ 
   lang: 'en-US',
   lastUpdated: true,
   head,
   title: "LazyChat - Documentation",
   description: "LazyChat documentation for configuration, setup, and usage.",
-  base: "/LazyChat_docs/",
+  base: "/LazyChat_docs/", 
+  appearance: 'force-dark',
+  srcDir: 'mds',
+  
+
   themeConfig: {
     logo: {
       light: "/Logo_black.svg",
@@ -37,7 +40,8 @@ export default defineConfig({
         {
           text: 'Chats',
           items: [
-            { text: 'Templates', link: '/pages/config/chats/templates'}
+            { text: 'Templates', link: '/pages/config/chats/templates'},
+            { text: 'Automatic messages', link: '/pages/config/chats/automessages'},
           ]
         },
         {
@@ -79,5 +83,6 @@ export default defineConfig({
       link: '/uk/',
       ...uk
     }
+    
   }
-})
+} as any)

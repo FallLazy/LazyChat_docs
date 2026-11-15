@@ -32,9 +32,9 @@
 }
 
 .glow-hovered {
-  outline: 2px dashed rgba(99, 102, 241, 0.6) !important;
-  outline-offset: 4px; /* Небольшой отступ пунктира от края кнопки */
-  border-radius: 8px; /* Скругление углов пунктира */
+  outline: 3px ridge rgba(99, 101, 241, 0.199) !important;
+  outline-offset: 4px;
+  border-radius: 8px;
   transition: outline 0.15s ease-in-out;
 }
 

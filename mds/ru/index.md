@@ -41,13 +41,13 @@ features:
         {
             avatar: 'https://i.ibb.co/PvP4s1Z5/laz-ava.jpg',
             name: 'FallLazy',
-            title: 'Создатель плагина',
-            desc: 'Также, переводчик на Английский и Русский языки'
+            title: 'Разработчик, Java и Kotlin программист',
+            desc: 'Создатель и владелец плагина, RU/EN переводчик документации и плагина'
         },
         {
             avatar: 'https://i.ibb.co/wFmHfL3D/klliko-ava.jpg',
             name: 'Klliko',
-            title: 'Переводчик плагина и документации на Украинский',
+            title: 'Переводчик плагина (Укр)',
             desc: 'Она очень сильно помогла с плагином :3'
         }
     ]
@@ -55,9 +55,9 @@ features:
 
 <VPTeamPage>
     <VPTeamPageTitle>
-        <template #title> Команда LazyChat </template>
+        <template #title> Благодарности </template>
         <template #lead>
-        Мы делаем LazyChat для вас
+        Премного благодарим за помощь в создании LazyChat :3
         </template>
     </VPTeamPageTitle>
     <VPTeamMembers :members />

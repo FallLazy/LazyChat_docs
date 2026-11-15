@@ -39,6 +39,9 @@ other:
   not-enough-rights-cmd: ""
   cooldown: ""
   no-reason: ""
+  you-mentioned: ""
+  banned-word: ""
+  ban-word-replacement: ""
 ```
 
 Из-за некоторых сокращений, могут возникнуть некоторые проблемы, тут их "переводы"

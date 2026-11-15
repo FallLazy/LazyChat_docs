@@ -42,23 +42,23 @@ features:
         {
             avatar: 'https://i.ibb.co/PvP4s1Z5/laz-ava.jpg',
             name: 'FallLazy',
-            title: 'Creator of plugin',
-            desc: 'Also, English and russian translator'
+            title: 'Developer, Java&Kotlin programmer',
+            desc: 'Creator of plugin, current owner, RU/EN docs and plugin translator'
         },
         {
             avatar: 'https://i.ibb.co/wFmHfL3D/klliko-ava.jpg',
             name: 'Klliko',
-            title: 'Translator of plugin and documentation to Ukrainian',
-            desc: 'She helped with LazyChat so much :)'
+            title: 'Translator of plugin (Uk)',
+            desc: 'She helped with translating LazyChat so much :3'
         }
     ]
 </script>
 
 <VPTeamPage>
     <VPTeamPageTitle>
-        <template #title> Team of LazyChat </template>
+        <template #title> Thanks </template>
         <template #lead>
-        We are making LazyChat for you :3
+        Thank you for helping with creating LazyChat :3
         </template>
     </VPTeamPageTitle>
     <VPTeamMembers :members />

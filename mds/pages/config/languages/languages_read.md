@@ -42,6 +42,9 @@ other:
   not-enough-rights-cmd: "<red>You do not have enough rights to use this command!"
   cooldown: "<red>Please, wait <white><seconds><white> seconds before using it again!"
   no-reason: "no reason"
+  you-mentioned: "<yellow>You're mentioned in message!"
+  banned-word: "<red>Word in your message is banned!</red>"
+  ban-word-replacement: "<white>>_<</white>"
 ```
 
 Here we see structure and how it ever created. So, we can analyze it. As example, we use `lazychat` section.

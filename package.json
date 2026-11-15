@@ -1,10 +1,14 @@
 {
   "devDependencies": {
+    "@types/node": "^26.6.5",
     "vitepress": "^2.0.0-alpha.18"
   },
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview"
+  },
+  "dependencies": {
+    "@viteplus/versions": "^2.3.0"
   }
 }

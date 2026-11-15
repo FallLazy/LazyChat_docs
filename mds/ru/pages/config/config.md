@@ -2,7 +2,7 @@
 ## `config.yml`{#config.yml}
 Внутри этого файла вы можете найти... Настройки для плагина? XD  
 ```yml
-config-version: 5 # DO NOT CHANGE
+config-version: 6 # DO NOT CHANGE - 2.9 config-version
 
 #  @      @@@  @@@@@ @   @  @@@  @   @  @@@  @@@@@            @   @  @@@  @@@@  @@@@@ @@@@  @   @
 #  @     @   @    @   @ @  @     @   @ @   @   @              @@ @@ @   @ @   @ @     @   @ @@  @
@@ -14,12 +14,20 @@ options:
   language: English # Available: English, Russian, Ukrainian
   enable-logging: true # Enables logging to console.
   default: local # Chat that will be used by default
+  save-internal-chats: true # Saves internal chats (or in other words chats, that included inside plugin).
+  broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
+  chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
 
+  ban-words: # 2.9
+    type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing
+    send-message: true # Sends message to player when player want use banned word
+  
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
-    jsonForChats: false
-    databasesForMute: false
-
+    mentions: true
+    jsonForChats: true
+  deprecations:
+    ymlForMute: true
 # ...other sections...
 ```
 ## `options` секция.{#config.yml/options}
@@ -28,11 +36,20 @@ options:
   language: English # Available: English, Russian, Ukrainian
   enable-logging: true # Enables logging to console.
   default: local # Chat that will be used by default
+  save-internal-chats: true # Saves internal chats (or in other words chats, that included inside plugin).
+  broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
+  chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
 
+  ban-words: # 2.9
+    type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing
+    send-message: true # Sends message to player when player want use banned word
+  
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
-    jsonForChats: false
-    databasesForMute: false
+    mentions: true # 2.9
+    jsonForChats: true
+  deprecations: # 2.9
+    ymlForMute: true # 2.9
 ```
 Здесь находятся параметры языка, логирования и чата по умолчанию. Также здесь вы можете увидеть эксперименты. Мы вернемся к этому подразделу позже.  
 * `language` — Позволяет изменить язык плагина.
@@ -101,3 +118,47 @@ blacklist:
       - click
   signs: false # Disables able for players for use MiniMessage on signs. By default, enabled (or in other words on false).
 ```
+
+## Подсекции опций
+Но что насчёт `deprecations`, `experiments` и `ban-words`?
+
+### <Badge type="tip" text="^2.9"/> `ban-words`
+```yml
+  ban-words:
+    type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing
+    send-message: true # Sends message to player when player want use banned word
+```
+Эта секция позволяет фильтровать некоторые слова в чате и имеет 3 режима.  
+Как изменить фильтруемые слова? Давайте откроем `LazyChat-M/data/ban-words.yml`
+```yml
+words:
+ - nigga
+```
+Посмотрим:
+* `words` — Корень файла. Требуется для работы Paper API.
+  * и... кхм... `- nigga` (ПРОСТИТЕЕЕЕ D:)
+
+Вы можете добавить ЧТО угодно и оно будет отбраковано (если ваш режим `replacement` или `cancel`)  
+
+**Режимы фильтра**
+* `replacement` — заменяет забаненно(ы)е слово(а) в сообщении
+* `cancel` — просто отменяет сообщение
+* `nothing` — ничего не делает с сообщением.
+
+### `experiments`
+```yml
+  # Enables some experiments like .json for chats.
+  experiments:
+    mentions: false
+    jsonForChats: false
+```
+Как вы можете увидеть, тут 2 опции. Это эксперименты которые я не хочу включать по умолчанию из-за того что они могут быть плохими и/или сломанными :<
+* `experiments` — Корень подсекции
+  * <Badge type="tip" text="^2.9"/> `mentions` — Если написать в чат "@Player" игрок с этим никнеймом получит сообщение в хотбар и услышит звук.
+  * `jsonForChats` — Если включено, вы сможете использовать `JSON` для шаблонов сообщений (больше в [Шаблоны](./chats/templates.md))
+### <Badge type="tip" text="^2.9"/> `deprecations`
+```yml
+  deprecations:
+    ymlForMute: false
+```
+Это создано для совместимости 2.8. Если выключено — плагин будет использовать базы данных для мутов

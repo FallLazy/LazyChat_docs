@@ -3,7 +3,7 @@
 ## `config.yml`{#config.yml}
 Inside this file, you can find... Configuration for plugin? XD  
 ```yml
-config-version: 5 # DO NOT CHANGE
+config-version: 6 # DO NOT CHANGE
 
 #  @      @@@  @@@@@ @   @  @@@  @   @  @@@  @@@@@            @   @  @@@  @@@@  @@@@@ @@@@  @   @
 #  @     @   @    @   @ @  @     @   @ @   @   @              @@ @@ @   @ @   @ @     @   @ @@  @
@@ -19,10 +19,16 @@ options:
   broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
   chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
 
+  ban-words:
+    type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing
+    send-message: true # Sends message to player when player want use banned word
+  
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
+    mentions: true
     jsonForChats: true
-    databasesForMute: true
+  deprecations:
+    ymlForMute: true
 # ...other sections...
 ```
 ## `options` section.{#config.yml/options}
@@ -35,10 +41,16 @@ options:
   broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
   chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
 
+  ban-words:
+    type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing
+    send-message: true # Sends message to player when player want use banned word
+  
   # Enables some experiments like .json for chats or databases for mutes.
   experiments:
+    mentions: true
     jsonForChats: true
-    databasesForMute: true
+  deprecations:
+    ymlForMute: true
 ```
 Here, we can found options for language, logging and default chat. Also, here you can see experiments. We return to this sub-section later.  
 * `language` - Allows to change language for plugin.
@@ -110,3 +122,47 @@ blacklist:
       - click
   signs: false # Disables able for players for use MiniMessage on signs. By default, enabled (or in other words on false).
 ```
+
+## Options sub-sections
+But what about `deprecations`, `experiments` and `ban-words`?
+
+### <Badge type="tip" text="^2.9"/> `ban-words`
+```yml
+  ban-words:
+    type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing
+    send-message: true # Sends message to player when player want use banned word
+```
+This section allows to ban some words in chat and it have three modes.  
+How to change words that will be filtered? Let's open `LazyChat-M/data/ban-words.yml`
+```yml
+words:
+ - nigga
+```
+Let's see:
+* `words` — Root of file. Required by Paper API.
+  * and... ahem... `- nigga` (SOSORRY D:)
+
+You can add ANYTHING to this place, and if it will be found — plugin will restrict message (if your type is `replacement` or `cancel`)  
+
+**Modes of filter**
+* `replacement` — replaces banned word(s) in message
+* `cancel` — just cancels the message
+* `nothing` — literraly do nothing with message.
+
+### `experiments`
+```yml
+  # Enables some experiments like .json for chats.
+  experiments:
+    mentions: false #2.9
+    jsonForChats: false 
+```
+So, how you can see — it's have two options. This is experiments that I don't want to enable by default because of it may be bad and/or broken :<
+* `experiments` — Root of it sub-section
+  * <Badge type="tip" text="^2.9"/> `mentions` — If type to chat "@Player" player with that nickname will got message to hotbar and will heard sound.
+  * `jsonForChats` — If it's enabled, you will able to use `JSON` for chat templates (more at [Templates](./chats/templates.md))
+### <Badge type="tip" text="^2.9"/> `deprecations` 
+```yml
+  deprecations:
+    ymlForMute: false
+```
+It was created for compatibility with 2.8. If disabled — plugin will use databases for mutes

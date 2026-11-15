@@ -21,7 +21,7 @@ export default {
       document.addEventListener('mouseover', (e) => {
         if (e.target.closest('.VPNavBar')) return
 
-        const target = e.target.closest('a, button, .VPFeature, .VPButton')
+        const target = e.target.closest('button, .VPFeature, .VPButton')
         if (target) {
           target.classList.add('glow-hovered')
         }

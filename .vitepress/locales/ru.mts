@@ -5,7 +5,7 @@ export const ru = defineConfig({
     themeConfig: {
         nav: [
           {text: 'Главная', link: '/ru/'},
-          {text: 'Конфигурация', link: '/ru/pages/config/setup'},
+          {text: 'Настройка', link: '/ru/pages/config/setup'},
         ],
         footer: {
           message: 'Выпущено по лицензии MIT. Создано LazyCato0o. Создано с помощью <a href="https://vitepress.dev/">VitePress</a>',
@@ -26,7 +26,8 @@ export const ru = defineConfig({
           {
             text: 'Чаты',
             items: [
-                {text: 'Шаблоны', link:'/ru/pages/config/chats/templates'}
+                {text: 'Шаблоны', link:'/ru/pages/config/chats/templates'},
+                {text: 'Автоматические сообщения', link: '/ru/pages/config/chats/automessages'}
             ]
           },
           {
