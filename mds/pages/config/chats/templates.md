@@ -82,6 +82,44 @@ blacklist:
  #     - obf
 ```
 
+#### <Badge type="tip" text="Since 2.11"/> ChatBubbles
+
+And look to `local.yml`:
+```yml
+config:
+  # <prefix> - Prefix from LuckPerms, <suffix> - same, but with suffix
+  # <nickname> - player nickname. <m> - message
+  prompt: "<dark_gray>[<green>-</green>]</dark_gray> <prefix><reset><gold><nickname></gold><suffix> <gray> >>> <m><reset>"
+  cooldown: 1 # Cooldown in seconds.
+blacklist:
+  global: true #if set to false, plugin will read blacklist from this place. Else, it will read from config.yml
+  # config:
+  #   minimessage: false # Disables able for players for use minimessage. By default, set to false or Minimessage can be used.
+  #   gradients: false # Disables able for players for use gradients. By default, disabled.
+  #   tags: # Disables custom (and not only) tags.
+  #     - newline
+  #     - obf
+chatBubble:
+  enabled: false
+  showTime: 2.2
+  prompt: parent
+```
+
+
+Now we see new section — `chatBubble`.  
+Chat bubbles — it's thing that will be show right on your head when you say something in chat. By default, it's disabled and in most internal chats isn't exists. Why? It's optional!  
+Let's look better:
+```yml
+chatBubble:
+  enabled: false
+  showTime: 2.2
+  prompt: parent
+```
+* `chatBubble` — Root of section.
+  * `enabled` — enabled this bubble or not
+  * `showTime` — Time (in seconds), for what message will shown
+  * `prompt` — like `prompt` of `config` section. You can set `parent` to use same `prompt` as that chat or use your own. Also support MiniMessage.
+
 ## Create your own template for chat {#Create}
 In this section, we will...
 - Create our own chat in [.yml](#yml-chat-template)/[.json](#json-chat-template)
@@ -183,6 +221,20 @@ This is minimal template for chat. Let's analyze the template structure.
   - "cooldown" — Time, for what player cannot to send message in this chat. If not defined - using default from `config.yml`
 - "blacklist" — Root of blacklist for tags (and not only) in chat
   - "global" — Logical value, that says to plugin "Hey. I using global blacklist and not using my own". If set to true - chat will use blacklist from `config.yml`. If set to false - chat will use their own blacklist
+
+#### <Badge type="tip" text="Since 2.11"/> ChatBubbles
+
+But what about `chatBubble` of JSON chat?  
+It's support it too!
+```json
+  "chatBubble": {
+    "enabled": false,
+    "showTime": 2.2,
+    "prompt": "parent"
+  }
+```
+
+scheme same but uses JSON format.
 
 Now, we need to register it inside config.yml
 ```yml

@@ -82,6 +82,43 @@ blacklist:
  #     - obf
 ```
 
+#### <Badge type="tip" text="С 2.11"/> Пузырьки чата
+
+А теперь посмотрите на `local.yml`:
+```yml
+config:
+  # <prefix> - Prefix from LuckPerms, <suffix> - same, but with suffix
+  # <nickname> - player nickname. <m> - message
+  prompt: "<dark_gray>[<green>-</green>]</dark_gray> <prefix><reset><gold><nickname></gold><suffix> <gray> >>> <m><reset>"
+  cooldown: 1 # Cooldown in seconds.
+blacklist:
+  global: true #if set to false, plugin will read blacklist from this place. Else, it will read from config.yml
+  # config:
+  #   minimessage: false # Disables able for players for use minimessage. By default, set to false or Minimessage can be used.
+  #   gradients: false # Disables able for players for use gradients. By default, disabled.
+  #   tags: # Disables custom (and not only) tags.
+  #     - newline
+  #     - obf
+chatBubble:
+  enabled: false
+  showTime: 2.2
+  prompt: parent
+```
+
+Мы видим новую секцию — `chatBubble`.  
+Пузырьки чата — это штучки которые показываются прямо над вашей головой когда вы говорите что-то в чат. По умолчанию, они выключены а в внутренних чатах их даже нету. Почему? Они опциональны!    
+Давайте взглянем получше:
+```yml
+chatBubble:
+  enabled: false
+  showTime: 2.2
+  prompt: parent
+```
+* `chatBubble` — Корень секции.
+  * `enabled` — Включен этот пузырёк или нет
+  * `showTime` — Время (в секундах), на которое пузырёк покажется.
+  * `prompt` — Типа `prompt` секции `config`. Вы можете установить `parent` чтобы использовать `prompt` самого чата или используйте свой. Также поддерживает MiniMessage.
+
 ## Создаём свой собственный шаблон чата {#Create}
 В этой секции мы...
 - Мы создатим свой собственный чат в [.yml](#yml-шаблон-чата)/[.json](#json-chat-template) формате
@@ -183,6 +220,20 @@ options:
   - "cooldown" — Время для перезарядки чата. Если не указано - используется время из `config.yml`
 - "blacklist" — Корень чёрного списка для тегов (и не только) у чата
   - "global" — Логическое значение, которое говорит плагину "Йо, я использую глобальный чёрный списоок а не свой". Если поставлено на true - чат будет использовать чёрный список из `config.yml`. Если установлено на false - чат будет использовать свой собственный
+
+#### <Badge type="tip" text="С 2.11"/> Пузырьки чата
+
+Но что по поводу `chatBubble` JSON чата?  
+Они тоже поддерживают их!
+```json
+  "chatBubble": {
+    "enabled": false,
+    "showTime": 2.2,
+    "prompt": "parent"
+  }
+```
+
+Схема та же но использует JSON формат.
 
 
 Теперь, нам нужно зарегистрировать его внутри config.yml
